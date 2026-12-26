@@ -1,0 +1,37 @@
+server:
+  shutdown: immediate
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 2s
+  datasource:
+    url: jdbc:h2:mem:tomato_live_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+app:
+  security:
+    jwt-secret: test-jwt-secret-key-at-least-256-bits-long-for-hs256-signing
+    jwt-expiration-seconds: 86400
+  payment:
+    webhook-secret: whsec_aiopen_r2_test
+    webhook-tolerance-seconds: 300
+  dispatch:
+    radius-km: 15.0
+    offer-timeout-seconds: 30
+    worker-concurrency: 2
+    retry-delay-ms: 500
+  eval:
+    actors-enabled: true

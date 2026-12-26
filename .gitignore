@@ -1,0 +1,51 @@
+# Maven / Java
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.log
+*.hprof
+hs_err_pid*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local configuration, credentials, and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+**/secrets/**
+
+# Node / Vite
+node_modules/
+**/node_modules/
+frontend/dist/
+**/dist/
+.vite/
+**/.vite/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+.DS_Store
+Thumbs.db
+*.dumpstream
